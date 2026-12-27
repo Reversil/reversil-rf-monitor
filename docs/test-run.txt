@@ -1,0 +1,41 @@
+test_active_modemmanager_blocks_open (test_monitor.MonitorTests.test_active_modemmanager_blocks_open) ... ok
+test_cli_demo (test_monitor.MonitorTests.test_cli_demo) ... demo 2026-12-27T13:15:41.794+00:00 BC=1 CH=425 station=425 ZTE_candidate=425 nominal_MHz=1951.25 signal_raw=0 match
+demo 2026-12-27T13:15:41.794+00:00 BC=1 CH=425 station=425 ZTE_candidate=425 nominal_MHz=1951.25 signal_raw=0 match
+demo 2026-12-27T13:15:41.794+00:00 BC=1 CH=425 station=425 ZTE_candidate=425 nominal_MHz=1951.25 signal_raw=0 match
+ok
+test_corrupt_snapshot (test_monitor.MonitorTests.test_corrupt_snapshot) ... ok
+test_demo (test_monitor.MonitorTests.test_demo) ... ok
+test_frequency_edges (test_monitor.MonitorTests.test_frequency_edges) ... ok
+test_mismatch (test_monitor.MonitorTests.test_mismatch) ... ok
+test_missing_signal (test_monitor.MonitorTests.test_missing_signal) ... ok
+test_no_confirmation (test_monitor.MonitorTests.test_no_confirmation) ... ok
+test_non_tty (test_monitor.MonitorTests.test_non_tty) ... ok
+test_report (test_monitor.MonitorTests.test_report) ... ok
+test_serial_transport_query (test_monitor.MonitorTests.test_serial_transport_query) ... ok
+test_serial_transport_rejects_unlisted (test_monitor.MonitorTests.test_serial_transport_rejects_unlisted) ... ok
+test_serial_transport_timeout (test_monitor.MonitorTests.test_serial_transport_timeout) ... ok
+test_sysfs_identity (test_monitor.MonitorTests.test_sysfs_identity) ... ok
+test_timeout (test_monitor.MonitorTests.test_timeout) ... ok
+test_unknown_frequency (test_monitor.MonitorTests.test_unknown_frequency) ... ok
+test_zero_not_missing (test_monitor.MonitorTests.test_zero_not_missing) ... ok
+test_bad_cmd (test_monitor.ProtocolTests.test_bad_cmd) ... ok
+test_captured_zte (test_monitor.ProtocolTests.test_captured_zte) ... ok
+test_crc_mismatch (test_monitor.ProtocolTests.test_crc_mismatch) ... ok
+test_crc_reference (test_monitor.ProtocolTests.test_crc_reference) ... ok
+test_dangling_escape (test_monitor.ProtocolTests.test_dangling_escape) ... ok
+test_escape_roundtrip (test_monitor.ProtocolTests.test_escape_roundtrip) ... ok
+test_incomplete (test_monitor.ProtocolTests.test_incomplete) ... ok
+test_internal_delimiter (test_monitor.ProtocolTests.test_internal_delimiter) ... ok
+test_invalid_escape (test_monitor.ProtocolTests.test_invalid_escape) ... ok
+test_leading_flags (test_monitor.ProtocolTests.test_leading_flags) ... ok
+test_length (test_monitor.ProtocolTests.test_length) ... ok
+test_truncated (test_monitor.ProtocolTests.test_truncated) ... ok
+test_version_request (test_monitor.ProtocolTests.test_version_request) ... ok
+test_whitelist (test_monitor.ProtocolTests.test_whitelist) ... ok
+test_wrong_response (test_monitor.ProtocolTests.test_wrong_response) ... ok
+test_zte_request (test_monitor.ProtocolTests.test_zte_request) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.008s
+
+OK
