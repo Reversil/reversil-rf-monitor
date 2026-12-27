@@ -1,0 +1,2 @@
+examples/live-hardware.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
+examples/live-hardware.html -text

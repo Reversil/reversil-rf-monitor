@@ -1,29 +1,47 @@
-﻿# Software verification - 27 December 2026
+# Test report - 27 December 2026
+
+## Integrated V1 and initial commit
+
+The project owner confirmed the following results for initial commit [96f611b11fbee46a2afe44ab8ca6d3d68abed190](https://github.com/Reversil/reversil-rf-monitor/commit/96f611b11fbee46a2afe44ab8ca6d3d68abed190). Local HEAD matches that commit. GitHub verification, remote CI, and physical-host execution below are supplied evidence, not new executions from this Windows workspace.
 
 | Check | Result |
 | --- | --- |
-| Linux offline, Python 3.12.16, unittest suite | 33 passed (historical; see test-run.txt) |
-| Windows 10, Python 3.13.14, pytest 9.2.0 | 32 passed, 1 skipped, 0 failed |
-| Confirmed Windows test duration supplied for this release | 0.85 seconds |
-| Fresh Windows pytest run during initial-commit preparation | 32 passed, 1 skipped, 0 failed in 0.77 seconds |
-| CRC reference and known request vectors | PASS |
-| Byte escaping, delimiters, malformed/checksum failure | PASS |
-| Error replies, response correlation and exact lengths | PASS |
-| Replay / nominal frequency / consistency / missing signal | PASS |
-| Mock serial request / timeout / whitelist and hardware guards | PASS |
-| CLI demo / CSV export / HTML generation | PASS |
-| Offline demo | 30/30 matching samples, no query errors; rechecked during preparation |
-| HTML dashboard rendering and error-filter check | PASS (confirmed release result) |
-| HTML structure and JavaScript filter recheck | PASS for included example and fresh output; see below |
-| Historical physical QCDM session | 30/30 standard channel agreement (historical evidence only) |
-| Integrated hardware acceptance | PENDING; packaged V1 against physical modem not run |
-| GitHub Actions | Configured; remote execution not verified |
-| Visual browser interaction recheck during preparation | Not run |
+| GitHub author | Artem Meleshko (art8888m) |
+| SSH signature on GitHub | Verified |
+| GitHub Actions | 4/4 passed: Ubuntu Python 3.10/3.13; Windows Python 3.10/3.13 |
+| Physical-host regression | Debian 13, Python 3.13.5: 33 passed, 0 failures, 0 skipped in 0.090 seconds |
+| Integrated packaged V1 hardware acceptance | PASS: ZTE AC2726, PySerial 3.5, QCDM interface 01 |
+| Live collection | 30 samples, configured interval 0.5 seconds |
+| Snapshot/station agreement | 30/30 |
+| Vendor channel candidate correlation | 30/30 |
+| Query errors / exit code | 0 / 0 |
+| CSV / HTML export | PASS |
+| ModemManager restoration | Active after test |
+| Manual browser rendering / DEVICE TELEMETRY label | PASS, owner verified |
+| Manual error/non-matching filter | PASS: 0 samples shown |
 
-The Linux result is supported by the existing unittest log in [test-run.txt](test-run.txt); it was not rerun in this Windows workspace. The 0.85-second Windows duration and dashboard rendering PASS are confirmed release results supplied by the project owner. The fresh local run used the existing `.venv` with `python -m pytest -q`; its duration was 0.77 seconds. Timings describe separate runs.
+See [hardware acceptance](hardware-acceptance.md) for platform details, channel distribution, procedure, and scope.
 
-The complete existing suite contains 33 tests. Windows skips `test_sysfs_identity` because it requires Linux sysfs and symlinks; all other 32 tests pass. No tests were added, removed, or modified during initial-commit preparation.
+## Artifact verification during documentation finalization
 
-The fresh offline CLI run generated 30 CSV records with `source=demo`, matching snapshot/station channels, and no query errors. HTML checks found 30 nine-cell data rows and explicit offline notices in both `examples/demo.html` and the newly generated dashboard. The embedded JavaScript filter was executed with a simulated DOM: it hides all matching error-free rows, restores all rows, and retains a synthetic error and a mismatched row. This is a structural and script-behavior check, not a new visual browser rendering test. Local verification helpers and outputs are under ignored `output/`.
+Actual `output/live.csv` and `output/live.html` passed content review and automated checks: 30 records plus CSV header, exact supplied channel distribution, all diagnostic channels matching, no query errors, all raw signal values zero, correct BC1 calculations, and two BC0 records with blank nominal frequency. All 30 HTML history rows match CSV values. Final channel is BC1 375; final nominal downlink is 1948.75 MHz, calculated only.
 
-Offline examples include reconstructed snapshot and station packets and a single captured vendor packet. Repeated samples validate the processing pipeline; they are not new RF measurements. Nominal frequency is calculated, raw signal is uncalibrated, and neither receive-only radio operation nor spectrum analysis has been verified or claimed.
+No sensitive identifiers, credentials, keys, private paths, raw modem captures, or proprietary binaries were found. Unchanged copies are preserved as [live-hardware.csv](../examples/live-hardware.csv) and [live-hardware.html](../examples/live-hardware.html). Byte equality and SHA-256 checksums were verified. HTML filter script behavior was also rechecked locally using a simulated DOM; visual browser testing was supplied by the owner, not repeated here.
+
+The complete existing pytest suite was rerun using the current Windows `.venv` (Python 3.13.14, pytest 9.2.0): **32 passed, 1 skipped, 0 failed in 0.33 seconds**. The skip is `test_sysfs_identity`, which requires Linux sysfs/symlinks. No application code or tests changed. `git diff --check` passes.
+
+## Earlier verification retained separately
+
+| Check | Earlier result |
+| --- | --- |
+| Linux offline, Python 3.12.16, unittest | 33 passed; historical log in [test-run.txt](test-run.txt) |
+| Windows 10, Python 3.13.14, pytest 9.2.0 | 32 passed, 1 skipped, 0 failed; supplied duration 0.85 seconds |
+| Windows initial-commit preparation rerun | 32 passed, 1 skipped, 0 failed in 0.77 seconds |
+| Offline demo | 30/30 matching samples, no query errors |
+| Offline HTML rendering/filter | PASS, supplied release evidence |
+| Offline HTML structure/script recheck | PASS: 30 rows, filter hides clean matches and retains synthetic errors/mismatches |
+| Historical physical manual QCDM session | 30/30 agreement at channel 425; separate from integrated V1 |
+
+The suite covers framing/CRC, escaping, malformed/checksum failures, DIAG errors, response correlation and lengths, replay, nominal mapping and withholding, missing/zero signal, mock serial transport and guards, CLI, CSV, and HTML generation. Timings describe different runs and are not performance benchmarks.
+
+Offline examples reconstruct snapshot/station packets and replay one vendor response. Recorded hardware examples contain derived diagnostic telemetry from the integrated test. Both HTML examples are static reports, not streaming interfaces. Agreement does not establish physically independent RF measurements. No calibrated RSSI, actual RF reception, network registration, arbitrary tuning, spectrum analysis, receive-only operation, or RF silence is established.

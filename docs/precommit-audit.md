@@ -1,52 +1,58 @@
-# Initial-commit preparation audit - 27 December 2026
+# Release documentation audit - 27 December 2026
 
 Target: https://github.com/Reversil/reversil-rf-monitor
 
-## Scope and structure
+## Baseline and evidence
 
-Reviewed all six Python package files, the existing 33-test suite, project metadata, CI workflow, documentation, included CSV/HTML examples, and generated output. Inventoried hidden files and local metadata as well. No project AGENTS.md was found. At the initial preparation stage the workspace had no `.git` directory. Local initialization and index verification were subsequently authorized; see the local Git verification section below.
+Initial commit: `96f611b11fbee46a2afe44ab8ca6d3d68abed190`, matching local HEAD. The owner confirmed GitHub author Artem Meleshko (art8888m), a Verified SSH signature, and 4/4 GitHub Actions jobs passed on Ubuntu/Windows with Python 3.10/3.13. These remote results were supplied by the owner; no remote mutation or new signing operation was performed during documentation finalization.
 
-The package separates protocol framing/parsing, sampling and fixtures, guarded serial transport, reporting, and CLI entry points. Runtime dependencies are empty for offline use; pyserial is an optional hardware dependency and pytest an optional test dependency. CI defines Windows/Linux jobs for Python 3.10 and 3.13; remote success has not been verified.
+Initial preparation reviewed six Python package files, the existing 33-test suite, metadata, CI, documentation, examples, generated output, and hidden/local metadata. The workspace was then initialized on main with the HTTPS origin and its 20 publication files were checked before the initial commit. That work is historical context; the current documentation update records subsequent integrated hardware acceptance.
 
-## Source review
+## Source and scope
 
-- Framing validates CRC, escapes, delimiters, and observed response lengths. The serial transport bounds frame size and has a timeout. These checks validate diagnostic framing, not cryptographic authenticity.
-- Live requests are limited to snapshot, station, and vendor-status queries. Live initialization requires explicit confirmation, matching USB/interface identity, an inactive ModemManager status, and exclusive serial access. No hardware execution was performed in this audit; mocked tests do not prove real-device safety or acceptance.
-- Demo mode uses reconstructed snapshot/station fixtures and one historical vendor response. CSV source labels and HTML notices distinguish replay from hardware telemetry. Included examples contain 30 demo records, not RF captures.
-- Nominal frequency is calculated only for supported, matching channel fields. Raw vendor signal is not calibrated power. No verified receive-only operation, TX isolation, or spectrum analysis is claimed.
-- HTML escapes data values. Exports include diagnostic error text, which can carry local paths or details from the OS; sharing still requires manual review. Derived-field selection is not a general-purpose anonymization guarantee.
-- Strict observed payload lengths may reject other firmware revisions. Integrated physical hardware testing remains pending. No source-code or test behavior changes were needed for this preparation.
+The package separates framing/parsing, sampling and fixtures, guarded serial transport, reporting, and CLI entry points. Offline runtime dependencies are empty; PySerial is optional for hardware and pytest for testing. Live requests remain limited to three diagnostic queries. Response CRC/length checks, serial size/time bounds, explicit device confirmation, USB identity checks, ModemManager guarding, and exclusive serial access are unchanged.
 
-## Sensitive-file review
+No application code, tests, dependency metadata, license, or copyright changed during this finalization. MIT and responsible-use/third-party IP notices are retained. Hardware acceptance now records the owner's actual packaged V1 run; mocks alone are not presented as hardware evidence.
 
-Reviewed project file contents and names for credentials, private-key markers, token patterns, personal contact details, local paths, equipment/subscriber identifiers, and proprietary asset types. No credentials, private keys, proprietary binaries, or subscriber/equipment identifiers were found in the intended publication files. Public USB VID/PID, interface numbers, model names, channel values, and fixture/test timestamps are technical context, not unique device identifiers. The requested copyright holder name is intentional public attribution.
+## Hardware artifact audit
 
-Local `.idea` metadata contains a workstation path and IDE identifiers; `.venv` contains interpreter paths and third-party executable/dependency files. These are excluded and must not be published. Cache, bytecode, egg-info, and generated output are also excluded. Dependencies and their bundled binaries were not treated as original project assets or exhaustively audited for vulnerabilities.
+The supplied `output/live.csv` and `output/live.html` were read and reviewed before copying. Automated assertions checked the exact ten-column CSV schema, 30 records plus header, UTC timestamps on 2026-12-27 in increasing order, source=live, reported band/channel distribution, snapshot/station agreement, vendor candidate correlation, raw signal zero, empty query errors, all BC1 nominal calculations, and two blank BC0 nominal frequencies. All 30 nine-cell HTML history rows correspond exactly to CSV. The final HTML summary reports BC1 channel 375 and calculated 1948.75 MHz, 30/30 agreement, and zero error samples. HTML has no per-row nominal-frequency column.
 
-Expanded `.gitignore` covers the requested environment/IDE/cache/output paths, common credential and private-key names, and proprietary firmware/driver directories and file types. Ignore rules cannot detect every renamed secret or archive and do not untrack existing files. A final staged-file review remains necessary when a Git repository is available. This content and pattern review is not a guarantee that every possible secret or identifier can be detected.
+Content inspection and pattern scans found no subscriber/equipment identifiers, credentials, private keys, personal contact addresses, private machine paths, raw packet captures, or proprietary binaries. Public model names and UTC diagnostic timestamps are intentional context. HTML has no external resource links; its inline script implements local filtering. Its DEVICE TELEMETRY label and diagnostic/RF limitation notices were retained unchanged. Local script execution with a simulated DOM confirmed that all 30 clean matching rows are hidden by the filter and restored on toggle. Manual browser rendering and the filter result of 0 samples shown were supplied and confirmed by the owner.
 
-## Reviewable changes
+Unchanged byte-for-byte copies were preserved after the audit:
 
-| File | Change |
+| Example | SHA-256 of supplied artifact and copy |
 | --- | --- |
-| `.gitignore` | Exclude IDE files, credentials, keys, firmware, drivers, and device backups in addition to existing environment/cache/output rules |
-| `LICENSE` | Standard MIT text with Copyright (c) 2026 Artem Meleshko |
-| `README.md` | Research purpose, responsible use, disclaimer, third-party IP, MIT reference, and clearer historical/demo/hardware distinctions |
-| `SECURITY.md` | Supported version, private reporting guidance, hardware boundaries, and export privacy guidance |
-| `pyproject.toml` | Include README and MIT license file in package metadata |
-| `docs/test-report.md` | Confirmed release results, fresh Windows results, verification methods, and pending hardware acceptance |
-| `docs/precommit-audit.md` | This audit, findings, scope, and remaining review steps |
+| `examples/live-hardware.csv` | `089b2b6aa16fc6f3491686de4f12d5ece10dbda9f25e30b19d5d609534aafbee` |
+| `examples/live-hardware.html` | `ab47821ff51486688f57d7162ff99e9cc2ef6a15f36fc60b1f2407643ac45f1e` |
 
-See [test-report.md](test-report.md) for results and their provenance. Verification regenerated local `output/samples.csv` and `output/dashboard.html` and added local verification helpers under ignored `output/`; these are not release files. Included examples were retained unchanged. Three trailing spaces in the historical Linux test log were removed during index whitespace verification; its test results and timestamps are unchanged.
+These are derived recorded hardware telemetry exports. The original offline demo remains synthetic/replayed and unchanged. Both HTML reports are static files with local filtering, not live streaming interfaces. The historical channel-425 research session remains distinct from the integrated V1 run.
 
-## Remaining review
+## Exclusions and privacy boundaries
 
-Integrated hardware acceptance and independent RF behavior validation remain outstanding. Visual browser rendering was not rerun during this audit; the supplied rendering PASS is distinguished from fresh structural/JavaScript checks. GitHub Actions execution and private vulnerability-reporting availability have not been verified. No commit, push, publication, or visibility change was performed.
+Local IDE metadata contains workstation paths/IDE identifiers; the environment contains interpreter paths and dependency binaries. `.idea`, `.venv`, cache, bytecode, egg-info, and `output/` remain excluded. Existing ignore rules also cover common credentials, SSH keys, firmware, drivers, and backups. Only the audited copies are intended for publication. No new raw captures, proprietary assets, keys, credentials, or machine paths are included.
 
-## Local Git verification
+HTML escapes data, but diagnostic errors in other exports could contain paths or device details. This audit covers these particular files, not every future export. Pattern scans cannot guarantee detection of every renamed secret or identifier. Strict observed payload lengths may reject other firmware revisions.
 
-Initialized a new local repository on `main` and configured `origin` as `https://github.com/Reversil/reversil-rf-monitor.git`. The root matches this project's directory. There is no existing commit history in this newly initialized repository; the remote was not contacted.
+## Changes and verification
 
-Effective author and committer identity use the owner's configured name and GitHub noreply email. Inherited configuration selects SSH signing and enables automatic commit and tag signing. The configured private/public key files and OpenSSH tools exist; key contents were not read or staged. No signing operation was attempted, so key usability and GitHub signature verification remain untested. No global Git configuration was modified.
+| File | Finalization |
+| --- | --- |
+| `README.md` | PASS status, separate linked demo/hardware examples, static-report explanation, evidence boundaries |
+| `docs/hardware-acceptance.md` | Physical platform, PASS record, distribution, artifact audit, retained reproduction procedure |
+| `docs/test-report.md` | Supplied CI/signature/physical-host results, fresh local pytest, artifact checks, historical results |
+| `docs/precommit-audit.md` | Current audit, provenance, privacy scope, copy checksums, and limitations |
+| `docs/protocol.md` | Integrated correlation evidence separated from historical research and measurement claims |
+| `SECURITY.md` | Update obsolete pending acceptance statement; preserve reporting/privacy guidance |
+| `CHANGELOG.md` | Initial V1 release record and acceptance evidence |
+| `examples/live-hardware.csv` | Unchanged reviewed derived telemetry copy |
+| `examples/live-hardware.html` | Unchanged reviewed static report copy |
 
-Actual `git check-ignore --verbose` checks cover environment, IDE, cache, egg-info, output, credentials, private keys, firmware, drivers, vendor files, and device backups. Only the 20 intended publication files are staged. The index was reviewed using its file list, diff statistics, whitespace checks, and content scans for credentials, private keys, local paths, sensitive identifiers, and binary/vendor assets. Local environment, IDE, cache, and output directories remain ignored. Approval is still required before committing or pushing.
+Full existing local pytest: Windows Python 3.13.14 / pytest 9.2.0, 32 passed, 1 Linux-only skip, 0 failed in 0.33 seconds. Physical-host regression supplied by owner: Debian 13 / Python 3.13.5, 33 passed, 0 failed/skipped in 0.090 seconds. `git diff --check` passes. Final review is limited to documentation and the two audited examples; generated audit helpers remain ignored under output/.
+
+## Remaining limitations and readiness
+
+Integrated diagnostic/export acceptance is complete for the tested setup and interface 01. Other devices, firmware, and interface 03 are not covered by that acceptance. Raw signal remains uncalibrated; nominal frequency is a calculation and BC0 mapping is unsupported. Diagnostic sources are not established as physically independent RF measurements. No calibrated RSSI, actual RF reception, network registration, arbitrary tuning, spectrum analysis, receive-only radio operation, TX isolation, or RF silence is established.
+
+Documentation and audited examples are ready for owner review for V1 release preparation within these limits. Private vulnerability-reporting availability has not been verified. No commit, push, tag, release publication, or visibility change was performed during finalization; approval is still required.

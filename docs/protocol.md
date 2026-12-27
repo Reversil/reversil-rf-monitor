@@ -15,6 +15,8 @@ CRC-16/X25, initial 0xffff, reflected polynomial 0x8408, final XOR 0xffff; check
 
 Snapshot and station channel fields matched for 30 historical samples, channel 425. The vendor field correlated with both; its semantic meaning is not independently confirmed. Vendor signal byte offset was identified by static inspection of CDMCommon::GetSignalStrength / CDMCmdQuerySignal / CStatusCmd. Units and dynamic behavior are not validated. 0 is a raw value, missing response is null.
 
+Separately, the integrated packaged V1 hardware test on 2026-12-27 recorded 30/30 snapshot/station agreement and vendor candidate correlation across the reported BC0/BC1 channels in the [acceptance record](hardware-acceptance.md). This extends observed diagnostic correlation, not confirmed vendor semantics. The diagnostic sources are not established as physically independent RF measurements. The preserved [CSV](../examples/live-hardware.csv) and [HTML](../examples/live-hardware.html) contain derived recorded telemetry, not raw modem packets; the HTML is a static report.
+
 BC1 nominal downlink calculation for channels 0–1199: 1930 + 0.05 × channel MHz. Unsupported bands and mismatched standard channel fields yield no nominal frequency. This calculation does not measure physical RF reception.
 
 A captured vendor frame, containing no equipment ID, is included in the demo:
